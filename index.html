@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf0">
+  <title>AgentPro — Agent Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark large">A<span>+</span></div>
+      <p class="eyebrow">AGENT MANAGEMENT PLATFORM</p>
+      <h1>Welcome to AgentPro</h1><p class="muted">Sign in to manage your team and performance.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" value="admin@agentpro.com" required></label>
+        <label>Password<input id="loginPassword" type="password" value="agentpro123" required></label>
+        <button class="btn primary full" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="hint">Demo login: admin@agentpro.com / agentpro123</p>
+    </div>
+  </div>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">A<span>+</span></div><div><b>AgentPro</b><small>INSURANCE CRM</small></div></div>
+      <div class="workspace"><span class="workspace-dot"></span><div><b>Alcott Insurance</b><small>Workspace</small></div><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-item" data-page="agents"><span>♙</span>Agents <i id="agentNavCount">8</i></button>
+        <button class="nav-item" data-page="commissions"><span>₹</span>Commissions</button>
+        <button class="nav-item" data-page="performance"><span>↗</span>Performance</button>
+        <p class="nav-label">DEVELOPMENT</p>
+        <button class="nav-item" data-page="training"><span>▤</span>Training</button>
+        <button class="nav-item" data-page="incentives"><span>✧</span>Incentives</button>
+        <p class="nav-label">INSIGHTS</p>
+        <button class="nav-item" data-page="reports"><span>▧</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><b>Need a hand?</b><p>Visit the help centre for tips and guidance.</p><button onclick="toast('Help centre is coming soon.')">Get support <span>→</span></button></div>
+        <button class="profile-mini" id="logoutBtn"><div class="avatar">AD</div><div><b>Admin User</b><small>Administrator</small></div><span class="logout">↪</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumbPage">Dashboard</b></div>
+        <div class="top-actions"><button class="icon-btn" title="Notifications" onclick="toast('You are all caught up!')">♧<em></em></button><div class="top-user"><div class="avatar">AD</div><div><b>Admin User</b><small>Administrator</small></div></div></div>
+      </header>
+      <div class="page-wrap">
+        <section id="page-dashboard" class="page active">
+          <div class="page-heading"><div><p class="eyebrow">MONDAY, DECEMBER 14, 2026</p><h1>Good morning, Admin <span class="wave">✦</span></h1><p class="muted">Here’s what’s happening with your agency today.</p></div><button class="btn primary" onclick="openAgentForm()">＋ Add new agent</button></div>
+          <div class="stat-grid" id="statsGrid"></div>
+          <div class="dashboard-grid">
+            <div class="panel chart-panel"><div class="panel-head"><div><h3>Revenue overview</h3><p class="muted">Commission earned over the last 6 months</p></div><span class="select-pill">Last 6 months⌄</span></div><div class="chart-box"><canvas id="revenueChart"></canvas></div></div>
+            <div class="panel"><div class="panel-head"><div><h3>Agent performance</h3><p class="muted">Top performers this month</p></div><button class="text-btn" onclick="navigate('performance')">View all →</button></div><div id="topAgents" class="top-agents"></div></div>
+          </div>
+          <div class="dashboard-grid lower-grid">
+            <div class="panel"><div class="panel-head"><div><h3>Recent agents</h3><p class="muted">Latest team members</p></div><button class="text-btn" onclick="navigate('agents')">View agents →</button></div><div class="table-wrap"><table><thead><tr><th>AGENT</th><th>STATUS</th><th>JOINED</th></tr></thead><tbody id="recentAgents"></tbody></table></div></div>
+            <div class="panel goal-panel"><div class="panel-head"><div><h3>Monthly target</h3><p class="muted">Agency sales progress</p></div><span class="goal-icon">◎</span></div><div class="goal-number">₹48.6L <span>of ₹60L</span></div><div class="progress"><i style="width:81%"></i></div><div class="goal-foot"><span>81% achieved</span><b>₹11.4L to go</b></div><div class="goal-note">✦ Your team is performing 12% better than last month.</div></div>
+          </div>
+        </section>
+        <section id="page-agents" class="page">
+          <div class="page-heading"><div><p class="eyebrow">YOUR PEOPLE</p><h1>Agent directory</h1><p class="muted">Manage your agents, profiles and onboarding.</p></div><button class="btn primary" onclick="openAgentForm()">＋ Register agent</button></div>
+          <div class="toolbar"><div class="searchbox">⌕ <input id="agentSearch" placeholder="Search name, email or agent code..."></div><select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>In Training</option><option>Inactive</option><option>On Leave</option></select><select id="levelFilter"><option value="">All levels</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option><option>Rising Star</option></select></div>
+          <div class="panel"><div class="panel-head"><div><h3>All agents <span class="count" id="agentCount"></span></h3><p class="muted">A complete view of your insurance sales team.</p></div></div><div class="table-wrap"><table><thead><tr><th>AGENT</th><th>AGENT CODE</th><th>STATUS</th><th>PERFORMANCE</th><th>POLICIES</th><th>LOCATION</th><th></th></tr></thead><tbody id="agentsTable"></tbody></table></div></div>
+        </section>
+        <section id="page-commissions" class="page">
+          <div class="page-heading"><div><p class="eyebrow">PAYMENTS & EARNINGS</p><h1>Commission management</h1><p class="muted">Calculate, review and track agent commission payments.</p></div><button class="btn primary" onclick="openCommissionForm()">＋ Add commission</button></div>
+          <div class="stat-grid compact" id="commissionStats"></div>
+          <div class="panel"><div class="panel-head"><div><h3>Commission history</h3><p class="muted">All recorded commission transactions.</p></div><select id="commissionFilter"><option value="">All payments</option><option>Paid</option><option>Pending</option></select></div><div class="table-wrap"><table><thead><tr><th>AGENT</th><th>POLICY ID</th><th>TYPE</th><th>AMOUNT</th><th>PAYMENT DATE</th><th>STATUS</th></tr></thead><tbody id="commissionTable"></tbody></table></div></div>
+        </section>
+        <section id="page-performance" class="page">
+          <div class="page-heading"><div><p class="eyebrow">GROWTH & RESULTS</p><h1>Performance tracking</h1><p class="muted">Measure targets, achievements and team contribution.</p></div><button class="btn secondary" onclick="exportCSV('performance')">↓ Export CSV</button></div>
+          <div class="stat-grid compact" id="performanceStats"></div>
+          <div class="panel"><div class="panel-head"><div><h3>Agent sales performance</h3><p class="muted">Monthly policy sales against assigned targets.</p></div></div><div id="performanceRows" class="performance-list"></div></div>
+          <div class="panel leaderboard"><div class="panel-head"><div><h3>🏆 Top performers leaderboard</h3><p class="muted">Ranked by monthly policies sold.</p></div></div><div id="leaderboard"></div></div>
+        </section>
+        <section id="page-training" class="page">
+          <div class="page-heading"><div><p class="eyebrow">LEARNING & DEVELOPMENT</p><h1>Training management</h1><p class="muted">Build skills and keep your agents moving forward.</p></div><button class="btn primary" onclick="openTrainingForm()">＋ Add training</button></div>
+          <div class="stat-grid compact" id="trainingStats"></div>
+          <div class="panel"><div class="panel-head"><div><h3>Training records</h3><p class="muted">Course progress and certifications.</p></div></div><div class="table-wrap"><table><thead><tr><th>AGENT</th><th>PROGRAM</th><th>COMPLETION DATE</th><th>SCORE</th><th>STATUS</th></tr></thead><tbody id="trainingTable"></tbody></table></div></div>
+        </section>
+        <section id="page-incentives" class="page">
+          <div class="page-heading"><div><p class="eyebrow">RECOGNITION & REWARDS</p><h1>Incentives & rewards</h1><p class="muted">Celebrate achievements and motivate your sales team.</p></div><button class="btn primary" onclick="openIncentiveForm()">＋ Create incentive</button></div>
+          <div class="incentive-cards" id="incentiveCards"></div>
+          <div class="panel"><div class="panel-head"><div><h3>Reward history</h3><p class="muted">Incentives assigned to agents.</p></div></div><div class="table-wrap"><table><thead><tr><th>AGENT</th><th>INCENTIVE</th><th>AMOUNT</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="incentiveTable"></tbody></table></div></div>
+        </section>
+        <section id="page-reports" class="page">
+          <div class="page-heading"><div><p class="eyebrow">AGENCY INSIGHTS</p><h1>Reports & analytics</h1><p class="muted">Export useful summaries of your agency operations.</p></div></div>
+          <div class="report-grid">
+            <div class="report-card"><div class="report-icon amber">♙</div><h3>Agent directory</h3><p>Agent contact details, status and performance levels.</p><button class="btn secondary full" onclick="exportCSV('agents')">Download CSV ↓</button></div>
+            <div class="report-card"><div class="report-icon purple">₹</div><h3>Commission report</h3><p>Payment amounts, commission types and payment status.</p><button class="btn secondary full" onclick="exportCSV('commissions')">Download CSV ↓</button></div>
+            <div class="report-card"><div class="report-icon blue">↗</div><h3>Performance report</h3><p>Policies sold, revenue and target achievement.</p><button class="btn secondary full" onclick="exportCSV('performance')">Download CSV ↓</button></div>
+            <div class="report-card"><div class="report-icon green">▤</div><h3>Agency summary</h3><p>Print a concise summary of your current agency data.</p><button class="btn secondary full" onclick="printReport()">Print / Save PDF ↓</button></div>
+          </div>
+          <div class="panel report-summary"><div class="panel-head"><div><h3>Agency snapshot</h3><p class="muted">Current overview based on your saved records.</p></div></div><div id="reportSnapshot"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="modalRoot"></div><div id="toastRoot" class="toast-root"></div>
+  <script src="script.js"></script>
+</body></html>
